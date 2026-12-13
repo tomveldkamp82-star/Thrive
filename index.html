@@ -835,7 +835,7 @@ function renderSettings() {
   const tm = f => `<input type="time" data-set="settings.${f}" value="${s[f]}">`;
   return `<h1>Instellingen</h1>
   <div class="card"><h2>Meldingen</h2>
-    <div class="sub">Status: ${perm === 'granted' ? '<span class="tag good">aan</span>' : perm === 'denied' ? '<span class="tag bad">geweigerd</span>' : perm === 'unsupported' ? '<span class="tag warn">niet ondersteund</span>' : '<span class="tag warn">nog niet gevraagd</span>'} ${standalone ? '' : '<span class="tag warn">nog niet geïnstalleerd</span>'}</div>
+    <div class="sub">Status: ${perm === 'granted' ? '<span class="tag good">aan</span>' : perm === 'denied' ? '<span class="tag bad">geweigerd</span>' : perm === 'unsupported' ? '<span class="tag warn">niet ondersteund</span>' : '<span class="tag warn">nog niet gevraagd</span>'} ${standalone ? '<span class="tag good">geïnstalleerd</span>' : '<span class="tag warn">nog niet geïnstalleerd</span>'} ${navigator.serviceWorker && navigator.serviceWorker.controller ? '<span class="tag good">offline klaar</span>' : '<span class="tag warn">offline nog niet actief</span>'}</div>
     <button class="btn primary full" data-act="notif">Meldingen aanzetten</button>
     <button class="btn full" data-act="testnotif">Testmelding sturen</button>
     <button class="btn full" data-act="ics">Herinneringen naar agenda (.ics)</button>
